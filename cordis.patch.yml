@@ -1,0 +1,4 @@
+- insert:
+    - id: mirror-go
+      name: 'mirror-go'
+      config: {}
