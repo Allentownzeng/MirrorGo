@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "镜速 MirrorGo",
-    "description": "GitHub 链接镜像转换与本地测速：输入框下方常驻面板，粘贴链接即列出全部镜像、点击复制；也可在对话里让我本地并发测速。镜速，让 GitHub 快起来。",
+    "description": "GitHub 链接镜像转换与本地测速：输入框下方常驻面板，粘贴链接列出全部镜像、面板内一键测速按耗时排序并标出最快、点击复制；含清华/阿里等高校 Release 镜像。镜速，让 GitHub 快起来。",
     "detail": "docs/DETAIL.md"
   }
 }

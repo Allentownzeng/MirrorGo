@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "MirrorGo",
-    "description": "GitHub mirror converter with local speed test: a panel under the composer lists every mirror of a pasted link for one-click copy; ask in chat to speed-test mirrors locally.",
+    "description": "GitHub mirror converter with local speed test: a panel under the composer lists every mirror of a pasted link, speed-tests them in place sorted by latency with the fastest starred, and copies on click; includes Tsinghua/Aliyun release mirrors.",
     "detail": "docs/DETAIL.md"
   }
 }
