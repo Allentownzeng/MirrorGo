@@ -4,6 +4,8 @@
 
 一个 **DSH bundle**：把 GitHub 链接转换成国内镜像，并**在本地实测速度**，自动复制最快的一条。装好后，在对话里发 GitHub 链接，Agent 会自动调用，不用你再问 AI 手动转链接。
 
+**v0.1.4 起**：输入框下方多了一个常驻「⚡ 镜速转换」面板——不用每次都叫 Agent，粘贴链接就列出全部镜像、点一下即复制（纯前端拼接，秒出，不联网）。想知道哪条真正最快，再在对话里说「测速」。
+
 - 中文名：**镜速**
 - 调用名 / 包名：**`mirror-go`**
 - 技能名：**`mirror-go`**（Agent 用这个名字调用）
@@ -11,7 +13,8 @@
 ## 功能
 
 - 自动识别链接类型：下载类（Release / zip / raw / `.git`）拼 ghproxy 前缀；浏览类（仓库 / 代码 / README）换网页镜像域名
-- **并发测速** 4 条镜像，标出最快；原站作对照，区分「镜像失效」与「网络不通」
+- **输入框常驻面板**：粘贴链接即列出全部镜像、一键复制；不测速、不联网、秒出
+- **并发测速**全部候选镜像，标出最快；原站作对照，区分「镜像失效」与「网络不通」
 - **自动复制最快**的镜像到剪贴板
 - 全程**本地测速**：用 Python 标准库直连，不经过任何云端服务器，测速数据不回传
 
@@ -35,6 +38,12 @@ dsh plugin --profile web add /path/to/mirror-go
 装完在「插件」列表确认 `镜速 MirrorGo` 一行已启用；新开一个对话发 GitHub 链接即可验证。
 
 ## 用法
+
+### 方式一：输入框面板（推荐，最快）
+
+输入框下方点「⚡ 镜速转换」展开面板，粘贴 GitHub 链接，立即列出全部镜像地址，每条右侧「复制」一键复制。这一步只拼链接、不测速，纯本地前端完成。
+
+### 方式二：对话里调用
 
 对话里说：
 - 「帮我找这个仓库的镜像」+ 贴 GitHub 链接
@@ -68,16 +77,17 @@ python3 assets/scripts/gh-mirror.py "<链接>" --json --no-copy
 
 | 类型 | 镜像 |
 |---|---|
-| 文件下载加速 | `ghproxy.net`、`gh-proxy.com`、`moeyy.cn/gh-proxy`、`github.akams.cn`、`ghfast.top`、`ghproxy.cn`、`ghproxy.cc`、`ghproxy.link`、`gh-proxy.net`、`github.moeyy.xyz`、`ghproxy-9d2.pages.dev`、`gh.llkk.cc`、`hub.fastgit.org` |
-| 网页浏览 | `bgithub.xyz`、`kkgithub.com`、`gitclone.com`、`github.ur1.fun`、`github.com.cnpmjs.org`、`ghfast.top`、`github.moeyy.xyz`、`gitcode.net`、`hub.fastgit.xyz`、`bgithub.me` |
+| 文件下载加速 | `ghproxy.net`、`gh-proxy.com`、`moeyy.cn/gh-proxy`、`github.akams.cn`、`ghfast.top`、`ghproxy.cn`、`ghproxy.cc`、`ghproxy.link`、`gh-proxy.net`、`github.moeyy.xyz`、`ghproxy-9d2.pages.dev`、`gh.llkk.cc`、`hub.fastgit.org`、`gh-proxy.org`、`proxy.ghproxy.cn`、`ghp.li`、`ghproxy.my`、`download.fastgit.org`、`ghfile.geeknote.cn` |
+| 网页浏览 | `bgithub.xyz`、`kkgithub.com`、`gitclone.com`、`github.ur1.fun`、`github.com.cnpmjs.org`、`ghfast.top`、`github.moeyy.xyz`、`gitcode.net`、`hub.fastgit.xyz`、`bgithub.me`、`hub.gitmirror.com`、`u2g.apskun.com` |
 
-想加镜像就往 `assets/scripts/gh-mirror.py` 顶部的 `DL_PREFIXES` / `WEB_MIRRORS` **末尾追加**（不要删旧的）。
+想加镜像就往 `assets/scripts/gh-mirror.py` 顶部的 `DL_PREFIXES` / `WEB_MIRRORS` **末尾追加**（不要删旧的），并同步 `client.js` 顶部同名的两份列表（面板也要认得）。
 
 ## 结构
 
 ```
 mirror-go/
 ├── index.js                    # ctx.skills.registerProvider 注册技能
+├── client.js                   # v0.1.4：输入框下方常驻镜像转换面板
 ├── cordis.patch.yml            # bundle 插件行
 ├── package.json                # 包名 mirror-go
 ├── icon.svg                    # 图标
@@ -91,6 +101,7 @@ mirror-go/
 
 ## 版本
 
+- **0.1.4** — 新增输入框下方常驻「镜速转换」面板（粘贴链接→列出全部镜像→一键复制，纯前端不联网）；镜像候选池再扩充（新增 `gh-proxy.org`、`proxy.ghproxy.cn`、`ghp.li` 等国内镜像，仍只增不删）；面板与脚本两份镜像列表保持一致。
 - **0.1.3** — 扩充镜像候选池（下载 +网页，只增不删）；修复所有镜像都不可达时 `fastest` 误指第一条超时链接的问题，改为明确「没有可用镜像」。
 - **0.1.2** — 镜速 MirrorGo：并发测速 + 原站对照 + 本地测速保证
 
