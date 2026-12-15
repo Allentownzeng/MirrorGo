@@ -6,6 +6,8 @@
 
 **v0.1.4 起**：输入框下方多了一个常驻「⚡ 镜速转换」面板——不用每次都叫 Agent，粘贴链接就列出全部镜像、点一下即复制（纯前端拼接，秒出，不联网）。想知道哪条真正最快，再在对话里说「测速」。
 
+**v0.1.5 起**：面板里直接点「测速」就能在本机并发实测、按耗时排序、★ 标出最快；并加入清华 / 阿里 / USTC / BFSU 的 GitHub Release 镜像（只对 `releases/download` 链接生效，白名单制，交给测速判断通否）。
+
 - 中文名：**镜速**
 - 调用名 / 包名：**`mirror-go`**
 - 技能名：**`mirror-go`**（Agent 用这个名字调用）
@@ -14,6 +16,7 @@
 
 - 自动识别链接类型：下载类（Release / zip / raw / `.git`）拼 ghproxy 前缀；浏览类（仓库 / 代码 / README）换网页镜像域名
 - **输入框常驻面板**：粘贴链接即列出全部镜像、一键复制；不测速、不联网、秒出
+- **面板内一键测速**（v0.1.5）：面板点「测速」由本机 Node 并发实测全部候选，按耗时排序、★ 标最快，直接挑
 - **并发测速**全部候选镜像，标出最快；原站作对照，区分「镜像失效」与「网络不通」
 - **自动复制最快**的镜像到剪贴板
 - 全程**本地测速**：用 Python 标准库直连，不经过任何云端服务器，测速数据不回传
@@ -79,6 +82,9 @@ python3 assets/scripts/gh-mirror.py "<链接>" --json --no-copy
 |---|---|
 | 文件下载加速 | `ghproxy.net`、`gh-proxy.com`、`moeyy.cn/gh-proxy`、`github.akams.cn`、`ghfast.top`、`ghproxy.cn`、`ghproxy.cc`、`ghproxy.link`、`gh-proxy.net`、`github.moeyy.xyz`、`ghproxy-9d2.pages.dev`、`gh.llkk.cc`、`hub.fastgit.org`、`gh-proxy.org`、`proxy.ghproxy.cn`、`ghp.li`、`ghproxy.my`、`download.fastgit.org`、`ghfile.geeknote.cn` |
 | 网页浏览 | `bgithub.xyz`、`kkgithub.com`、`gitclone.com`、`github.ur1.fun`、`github.com.cnpmjs.org`、`ghfast.top`、`github.moeyy.xyz`、`gitcode.net`、`hub.fastgit.xyz`、`bgithub.me`、`hub.gitmirror.com`、`u2g.apskun.com` |
+| GitHub Release 专用（v0.1.5，仅 `releases/download` 链接） | 清华 `mirrors.tuna.tsinghua.edu.cn/github-release/`、阿里 `mirrors.aliyun.com/github/releases/`、USTC `mirrors.ustc.edu.cn/github-release/`、BFSU `mirrors.bfsu.edu.cn/github-release/` |
+
+> 高校/云镜像是**白名单制**，只镜像部分热门项目的 release（如清华的 git-for-windows、阿里的 NVIDIA 等），不是通用代理；没收录的项目会超时，属正常，测速会自动跳过。
 
 想加镜像就往 `assets/scripts/gh-mirror.py` 顶部的 `DL_PREFIXES` / `WEB_MIRRORS` **末尾追加**（不要删旧的），并同步 `client.js` 顶部同名的两份列表（面板也要认得）。
 
@@ -86,8 +92,8 @@ python3 assets/scripts/gh-mirror.py "<链接>" --json --no-copy
 
 ```
 mirror-go/
-├── index.js                    # ctx.skills.registerProvider 注册技能
-├── client.js                   # v0.1.4：输入框下方常驻镜像转换面板
+├── index.js                    # 注册技能 + v0.1.5 本地测速路由 /mirror-go/speedtest
+├── client.js                   # 输入框下方常驻面板：拼链接 + 一键测速排序 + 复制
 ├── cordis.patch.yml            # bundle 插件行
 ├── package.json                # 包名 mirror-go
 ├── icon.svg                    # 图标
@@ -101,6 +107,7 @@ mirror-go/
 
 ## 版本
 
+- **0.1.5** — 面板内一键测速（本机 Node 并发实测、按耗时排序、★ 标最快，走同源路由绕开跨域）；新增清华 / 阿里 / USTC / BFSU GitHub Release 镜像（仅 `releases/download` 链接，白名单制）；三处（脚本 / Host / 面板）镜像列表同步。
 - **0.1.4** — 新增输入框下方常驻「镜速转换」面板（粘贴链接→列出全部镜像→一键复制，纯前端不联网）；镜像候选池再扩充（新增 `gh-proxy.org`、`proxy.ghproxy.cn`、`ghp.li` 等国内镜像，仍只增不删）；面板与脚本两份镜像列表保持一致。
 - **0.1.3** — 扩充镜像候选池（下载 +网页，只增不删）；修复所有镜像都不可达时 `fastest` 误指第一条超时链接的问题，改为明确「没有可用镜像」。
 - **0.1.2** — 镜速 MirrorGo：并发测速 + 原站对照 + 本地测速保证
