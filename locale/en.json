@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "MirrorGo",
+    "description": "GitHub mirror converter with local speed test: auto-converts links, speed-tests mirrors, copies the fastest one.",
+    "detail": "docs/DETAIL.md"
+  }
+}

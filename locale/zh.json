@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "镜速 MirrorGo",
+    "description": "GitHub 链接镜像转换与本地测速：自动转镜像、并发测速、复制最快的一条。镜速，让 GitHub 快起来。",
+    "detail": "docs/DETAIL.md"
+  }
+}
