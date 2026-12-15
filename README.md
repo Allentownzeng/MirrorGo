@@ -64,12 +64,14 @@ python3 assets/scripts/gh-mirror.py "<链接>" --json --no-copy
 
 ## 内置镜像
 
+镜像是**候选池**，不是「保证可用」清单——每条都在你本机实测，谁通用谁。同一条镜像在不同网络下表现不同，所以列表只增不删：某条在你这挂了，别人网络下也许还能用。
+
 | 类型 | 镜像 |
 |---|---|
-| 文件下载加速 | `ghproxy.net`、`gh-proxy.com`、`moeyy.cn/gh-proxy`、`github.akams.cn` |
-| 网页浏览 | `bgithub.xyz`、`kkgithub.com`、`gitclone.com`、`github.ur1.fun` |
+| 文件下载加速 | `ghproxy.net`、`gh-proxy.com`、`moeyy.cn/gh-proxy`、`github.akams.cn`、`ghfast.top`、`ghproxy.cn`、`ghproxy.cc`、`ghproxy.link`、`gh-proxy.net`、`github.moeyy.xyz`、`ghproxy-9d2.pages.dev`、`gh.llkk.cc`、`hub.fastgit.org` |
+| 网页浏览 | `bgithub.xyz`、`kkgithub.com`、`gitclone.com`、`github.ur1.fun`、`github.com.cnpmjs.org`、`ghfast.top`、`github.moeyy.xyz`、`gitcode.net`、`hub.fastgit.xyz`、`bgithub.me` |
 
-镜像失效时改 `assets/scripts/gh-mirror.py` 顶部的 `DL_PREFIXES` / `WEB_MIRRORS`。
+想加镜像就往 `assets/scripts/gh-mirror.py` 顶部的 `DL_PREFIXES` / `WEB_MIRRORS` **末尾追加**（不要删旧的）。
 
 ## 结构
 
@@ -89,6 +91,7 @@ mirror-go/
 
 ## 版本
 
+- **0.1.3** — 扩充镜像候选池（下载 +网页，只增不删）；修复所有镜像都不可达时 `fastest` 误指第一条超时链接的问题，改为明确「没有可用镜像」。
 - **0.1.2** — 镜速 MirrorGo：并发测速 + 原站对照 + 本地测速保证
 
 ## License
