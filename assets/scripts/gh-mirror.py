@@ -36,6 +36,13 @@ DL_PREFIXES = [
     "https://ghproxy-9d2.pages.dev/",
     "https://gh.llkk.cc/",
     "https://hub.fastgit.org/",
+    # v0.1.4 新增候选（国内，实测部分网络可用）
+    "https://gh-proxy.org/",
+    "https://proxy.ghproxy.cn/",
+    "https://ghp.li/",
+    "https://ghproxy.my/",
+    "https://download.fastgit.org/",
+    "https://ghfile.geeknote.cn/",
 ]
 WEB_MIRRORS = [
     "bgithub.xyz",
@@ -49,6 +56,9 @@ WEB_MIRRORS = [
     "gitcode.net",
     "hub.fastgit.xyz",
     "bgithub.me",
+    # v0.1.4 新增候选
+    "hub.gitmirror.com",
+    "u2g.apskun.com",
 ]
 
 UA = "Mozilla/5.0 (compatible; gh-mirror-speedtest/1.0)"
