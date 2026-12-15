@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "MirrorGo",
-    "description": "GitHub mirror converter with local speed test: auto-converts links, speed-tests mirrors, copies the fastest one.",
+    "description": "GitHub mirror converter with local speed test: a panel under the composer lists every mirror of a pasted link for one-click copy; ask in chat to speed-test mirrors locally.",
     "detail": "docs/DETAIL.md"
   }
 }
