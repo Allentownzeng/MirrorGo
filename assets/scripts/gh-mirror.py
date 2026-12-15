@@ -60,6 +60,15 @@ WEB_MIRRORS = [
     "hub.gitmirror.com",
     "u2g.apskun.com",
 ]
+# v0.1.5：高校/云厂商的 GitHub Release 镜像（白名单制，只对 releases/download 链接有效）。
+# 规则：<前缀> + github.com/<owner>/<repo>/releases/download/<tag>/<file> 去掉 github.com 部分。
+# 它们只镜像了部分热门项目的 release，没收录的会 404/超时——交给本地测速判断，勿当成通用代理。
+RELEASE_MIRRORS = [
+    "https://mirrors.tuna.tsinghua.edu.cn/github-release/",
+    "https://mirrors.aliyun.com/github/releases/",
+    "https://mirrors.ustc.edu.cn/github-release/",
+    "https://mirrors.bfsu.edu.cn/github-release/",
+]
 
 UA = "Mozilla/5.0 (compatible; gh-mirror-speedtest/1.0)"
 
@@ -73,6 +82,10 @@ def is_web_page(url):
     return bool(github_page and not download)
 
 
+def is_release_download(url):
+    return bool(re.search(r"github\.com/[^/]+/[^/]+/releases/download/", url, re.I))
+
+
 def convert(raw):
     url = raw.strip()
     if not url:
@@ -84,6 +97,10 @@ def convert(raw):
         links = ["https://%s/%s" % (m, rest) for m in WEB_MIRRORS]
         return {"kind": "web", "type": "网页浏览 · 镜像域名", "links": links}
     links = [p + url for p in DL_PREFIXES]
+    # release 下载额外拼高校/云镜像（把 github.com/ 去掉后接在镜像路径后）
+    if is_release_download(url):
+        rest = re.sub(r"^https?://(www\.)?github\.com/", "", url, flags=re.I)
+        links += [p + rest for p in RELEASE_MIRRORS]
     return {"kind": "download", "type": "文件下载 · 加速前缀", "links": links}
 
 
