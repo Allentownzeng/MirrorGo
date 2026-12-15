@@ -17,17 +17,38 @@ import time
 import urllib.request
 import urllib.error
 
+# 镜像站有时效性，而且「同一条镜像在不同人网络下表现不同」——这里的是候选池，
+# 不是「保证可用」的清单。每次都本地并发实测，谁快、谁通用谁，按机器自身网络决定。
+# 规则：只增不删。旧条目即使在这台机器上挂了，别人网络下也许还能用；不要因为
+# 某一次全超时就把它从池子里摘掉。新增候选请追加在末尾。
 DL_PREFIXES = [
     "https://ghproxy.net/",
     "https://gh-proxy.com/",
     "https://moeyy.cn/gh-proxy/",
     "https://github.akams.cn/",
+    # v0.1.3 新增候选（实测部分网络可用）
+    "https://ghfast.top/",
+    "https://ghproxy.cn/",
+    "https://ghproxy.cc/",
+    "https://ghproxy.link/",
+    "https://gh-proxy.net/",
+    "https://github.moeyy.xyz/",
+    "https://ghproxy-9d2.pages.dev/",
+    "https://gh.llkk.cc/",
+    "https://hub.fastgit.org/",
 ]
 WEB_MIRRORS = [
     "bgithub.xyz",
     "kkgithub.com",
     "gitclone.com",
     "github.ur1.fun",
+    # v0.1.3 新增候选
+    "github.com.cnpmjs.org",
+    "ghfast.top",
+    "github.moeyy.xyz",
+    "gitcode.net",
+    "hub.fastgit.xyz",
+    "bgithub.me",
 ]
 
 UA = "Mozilla/5.0 (compatible; gh-mirror-speedtest/1.0)"
@@ -128,7 +149,9 @@ def main():
     rows = measure_all(result["links"], args.timeout)
     best = next((r for r in rows if r["ok"]), None)
     fastest_i = best["i"] if best else -1
-    best_url = best["url"] if best else result["links"][0]
+    # v0.1.3：全部不可达时不要把第一条（其实是超时链接）当成 fastest 报出去——
+    # 那会让人误以为有一条「最快」可用。没有可用镜像就是没有，给 None。
+    best_url = best["url"] if best else None
 
     payload = {
         "input": args.url.strip(),
@@ -164,15 +187,16 @@ def main():
             print("最快：%s" % best_url)
         elif site_ok:
             print("镜像全部超时（原站可访问，说明这些镜像在当前网络不可用）")
-            print("已给出首选链接：%s" % best_url)
+            print("没有可用镜像；原站可直接访问：https://github.com")
         else:
             print("原站与镜像全部不可达，当前网络无法访问 GitHub 相关站点")
-            print("已给出首选链接：%s" % best_url)
 
     if not args.no_copy:
-        if copy_to_clipboard(best_url):
+        if best_url and copy_to_clipboard(best_url):
             if not args.json:
                 print("已复制最快链接到剪贴板。")
+        elif not best_url:
+            pass  # 没有可用镜像，没什么可复制的
         elif not args.json:
             print("（未找到剪贴板工具，请用 --json 取 fastest 字段手动复制）",
                   file=sys.stderr)
