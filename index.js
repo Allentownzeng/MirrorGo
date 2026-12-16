@@ -125,11 +125,14 @@ export function apply(ctx) {
   ctx.skills.registerProvider(() => provider)
 
   // Host 半：本地测速路由。浏览器面板同源 fetch，绕过跨域。
-  // 用 ctx.effect 注册，插件卸载自动清理；webServer 不存在时静默跳过（skill 仍可用）。
-  ctx.effect(() => {
-    const webServer = ctx.get?.('webServer') ?? ctx.webServer
-    if (!webServer?.register) return
-    const off = webServer.register({
+  // 必须用 ctx.inject 声明 webServer 依赖：
+  //  ① Cordis 要求访问服务前先 inject，直接读 ctx.webServer 会抛
+  //     "cannot get property webServer without inject"；
+  //  ② 重启后加载顺序可能让 webServer 晚于本插件注册，inject 会等它就绪再执行，
+  //     避免路由注册不上；回调上下文 webCtx 持有正确 inject，访问不再报错。
+  // 无 webServer 的 profile（纯 CLI）回调不执行，skill 仍正常、路由静默跳过。
+  ctx.inject(['webServer'], (webCtx) => webCtx.effect(() => {
+    const off = webCtx.webServer.register({
       kind: 'exact',
       path: '/mirror-go/speedtest',
       // 本机回环上的只读测速接口：无副作用、无敏感数据。用 anonymous 避免面板
@@ -174,5 +177,5 @@ export function apply(ctx) {
       },
     })
     return typeof off === 'function' ? off : (off?.dispose ? () => off.dispose() : undefined)
-  }, 'mirror-go: speedtest route')
+  }, 'mirror-go: speedtest route'))
 }
